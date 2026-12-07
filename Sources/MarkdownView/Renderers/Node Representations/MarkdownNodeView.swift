@@ -66,14 +66,19 @@ extension MarkdownNodeView {
     init(
         _ contents: [MarkdownNodeView],
         alignment: HorizontalAlignment = .leading,
-        layoutPolicy: LayoutPolicy = .adaptive
+        layoutPolicy: LayoutPolicy = .adaptive,
+        separatorFontSize: CGFloat? = nil
     ) {
+        var separator = AttributedString("\n\n")
+        if let separatorFontSize {
+            separator.font = .system(size: separatorFontSize)
+        }
         var composedContents = [MarkdownNodeView]()
         var attributedString = AttributedString()
         for content in contents {
             if case let .left(text) = content.storage {
                 if layoutPolicy == .linebreak && !attributedString.characters.isEmpty {
-                    attributedString += "\n\n"
+                    attributedString += separator
                 }
                 attributedString += text
             } else {

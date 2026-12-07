@@ -29,7 +29,7 @@ struct CmarkNodeVisitor: @preconcurrency MarkupVisitor {
         let nodeViews = document.children.map {
             renderer.visit($0)
         }
-        return MarkdownNodeView(nodeViews, layoutPolicy: .linebreak)
+        return MarkdownNodeView(nodeViews, layoutPolicy: .linebreak, separatorFontSize: configuration.paragraphSeparatorFontSize)
     }
     
     func defaultVisit(_ markup: Markdown.Markup) -> MarkdownNodeView {

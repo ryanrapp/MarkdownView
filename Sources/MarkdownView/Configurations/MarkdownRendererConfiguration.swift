@@ -11,6 +11,9 @@ import SwiftUI
 struct MarkdownRendererConfiguration: Equatable, AllowingModifyThroughKeyPath, Sendable {
     var preferredBaseURL: URL?
     var componentSpacing: CGFloat = 8
+    /// The font size of the blank line between consecutive paragraphs, which are drawn as one text so a selection can span them.
+    /// Nil keeps the body's size (a full blank line).
+    var paragraphSeparatorFontSize: CGFloat? = nil
     
     var math: Math = Math()
     

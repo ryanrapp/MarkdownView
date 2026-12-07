@@ -31,4 +31,17 @@ extension View {
             configuration.componentSpacing = spacing
         }
     }
+
+    /// Sets the font size of the blank line between consecutive paragraphs.
+    ///
+    /// Consecutive paragraphs are drawn as one text, joined by a blank line, so a selection can span them. By default that line is as
+    /// tall as the body text, which reads as double spacing; a small size (1–4 pt) gives a tighter paragraph gap while keeping the
+    /// paragraphs one selectable text. The gap is this size's line height plus twice the view's `lineSpacing`.
+    ///
+    /// - Parameter fontSize: The blank line's font size, or nil for the body's size.
+    nonisolated public func markdownParagraphSeparatorFontSize(_ fontSize: CGFloat?) -> some View {
+        transformEnvironment(\.markdownRendererConfiguration) { configuration in
+            configuration.paragraphSeparatorFontSize = fontSize
+        }
+    }
 }
